@@ -5,7 +5,8 @@
 	"scripts": {
 		"build": "wp-scripts build --experimental-modules",
 		"start": "wp-scripts start --experimental-modules",
-		"test:unit": "node --test tests/carousel.test.mjs"
+		"test:unit": "node --test tests/carousel.test.mjs",
+		"test:e2e": "wp-scripts test-playwright"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "latest",
