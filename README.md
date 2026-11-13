@@ -1,13 +1,13 @@
-# Talk Accordion (demo plugin): checkpoint `step-0`
+# Talk Accordion (demo plugin): checkpoint `step-1-markup`
 
 Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Accessibility Meetup, 3 December 2026).
 
-**You are on `step-0`.** The scaffolded block: it runs, and outputs the title and panel as plain text.
+**You are on `step-1-markup`.** render.php outputs a heading that contains a button, then a panel.
 
 | Branch | What it adds |
 | --- | --- |
-| **`step-0`** | The scaffolded block: it runs, and outputs the title and panel as plain text. |
-| `step-1-markup` | render.php outputs a heading that contains a button, then a panel. |
+| `step-0` | The scaffolded block: it runs, and outputs the title and panel as plain text. |
+| **`step-1-markup`** | render.php outputs a heading that contains a button, then a panel. |
 | `step-2-state` | aria-expanded, aria-controls and hidden, driven by one Interactivity API action. |
 | `step-3-editor` | edit.js: an editable title, a heading-level control limited to 2 to 6, a warning when the title is empty. |
 | `step-4-focus-motion` | A visible focus style, a chevron that survives forced-colors mode, reduced motion respected. |
@@ -31,3 +31,7 @@ Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Ac
     npm install
     npm run build        # or: npm start
     npm run test:unit    # no WordPress needed
+
+## A known gap on this branch
+
+The empty-title check here is `trim()`, as typed live in the talk. It misses a title that is only a non-breaking space, which is what pasting from Word can produce. `step-6-warn` replaces it with one shared test, `hasVisibleText()`.
