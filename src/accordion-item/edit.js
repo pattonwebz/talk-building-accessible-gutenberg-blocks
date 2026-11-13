@@ -1,19 +1,88 @@
-import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+import {
+	BlockControls,
+	HeadingLevelDropdown,
+	InspectorControls,
+	RichText,
+	useBlockProps,
+	useInnerBlocksProps,
+} from '@wordpress/block-editor';
+import { Notice, PanelBody, ToggleControl } from '@wordpress/components';
 
-/**
- * The scaffold's editor view: the title as plain text and the panel content.
- * The real editing interface is written in step 3.
- */
-export default function Edit( { attributes } ) {
+// No level 1, and no "paragraph" option: the title is always a real heading.
+const LEVELS = [ 2, 3, 4, 5, 6 ];
+
+const TEMPLATE = [
+	[ 'core/paragraph', { placeholder: __( 'Add panel content…', 'talk-accordion' ) } ],
+];
+
+export default function Edit( { attributes, setAttributes } ) {
+	const { title, level, openByDefault } = attributes;
+	// Same clamp as render.php, so old or hand-edited content cannot produce an h1 or an h7 here either.
+	const safeLevel = Math.min( 6, Math.max( 2, Number( level ) || 3 ) );
+	const TagName = `h${ safeLevel }`;
+
 	const blockProps = useBlockProps();
-	const innerBlocksProps = useInnerBlocksProps( {
-		className: 'talk-accordion__panel',
-	} );
+	const innerBlocksProps = useInnerBlocksProps(
+		{ className: 'talk-accordion__panel' },
+		{ template: TEMPLATE }
+	);
 
 	return (
-		<div { ...blockProps }>
-			<p className="talk-accordion__heading">{ attributes.title }</p>
-			<div { ...innerBlocksProps } />
-		</div>
+		<>
+			<BlockControls group="block">
+				<HeadingLevelDropdown
+					options={ LEVELS }
+					value={ safeLevel }
+					onChange={ ( newLevel ) =>
+						setAttributes( { level: newLevel } )
+					}
+				/>
+			</BlockControls>
+
+			<InspectorControls>
+				<PanelBody title={ __( 'Settings', 'talk-accordion' ) }>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Open by default', 'talk-accordion' ) }
+						help={ __(
+							'Show the panel content when the page loads.',
+							'talk-accordion'
+						) }
+						checked={ openByDefault }
+						onChange={ ( value ) =>
+							setAttributes( { openByDefault: value } )
+						}
+					/>
+				</PanelBody>
+			</InspectorControls>
+
+			<div { ...blockProps }>
+				{ /* In the editor the title is editable text, not a button,
+				     and the panel stays open so authors can reach its content. */ }
+				<TagName className="talk-accordion__heading">
+					<RichText
+						tagName="span"
+						className="talk-accordion__toggle"
+						aria-label={ __( 'Accordion title', 'talk-accordion' ) }
+						placeholder={ __( 'Add a title…', 'talk-accordion' ) }
+						allowedFormats={ [] }
+						value={ title }
+						onChange={ ( value ) =>
+							setAttributes( { title: value } )
+						}
+					/>
+				</TagName>
+				{ ! title && (
+					<Notice status="warning" isDismissible={ false }>
+						{ __(
+							'Add a title. Without one this item is not shown.',
+							'talk-accordion'
+						) }
+					</Notice>
+				) }
+				<div { ...innerBlocksProps } />
+			</div>
+		</>
 	);
 }
