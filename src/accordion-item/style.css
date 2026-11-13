@@ -2,7 +2,8 @@
 	margin: 0;
 }
 
-/* Reset the button's look, property by property. */
+/* Reset the button's look, property by property.
+   Do not use `all: unset` here: it also removes the focus outline. */
 .talk-accordion__toggle {
 	display: flex;
 	align-items: center;
@@ -18,6 +19,34 @@
 	cursor: pointer;
 }
 
+/* Visible focus (WCAG 2.4.7). currentColor follows the theme's text colour
+   and is replaced by a system colour in forced-colors mode. */
+.talk-accordion__toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Chevron drawn with borders, so it survives forced-colors mode. */
+.talk-accordion__icon {
+	flex: none;
+	inline-size: 0.5em;
+	block-size: 0.5em;
+	border-inline-end: 2px solid currentColor;
+	border-block-end: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.talk-accordion__toggle[aria-expanded="true"] .talk-accordion__icon {
+	transform: rotate(-135deg);
+}
+
 .talk-accordion__panel {
 	padding: 0 1rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.talk-accordion__icon {
+		transition: none;
+	}
 }

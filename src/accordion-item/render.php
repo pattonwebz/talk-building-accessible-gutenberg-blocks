@@ -34,6 +34,7 @@ $panel_id = wp_unique_id( 'talk-accordion-panel-' );
 			data-wp-bind--aria-expanded="context.isOpen"
 		>
 			<span class="talk-accordion__title"><?php echo wp_kses_post( $title ); ?></span>
+			<span class="talk-accordion__icon" aria-hidden="true"></span>
 		</button>
 	</<?php echo tag_escape( $tag ); ?>>
 

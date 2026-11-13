@@ -1,16 +1,16 @@
-# Talk Accordion (demo plugin): checkpoint `step-3-editor`
+# Talk Accordion (demo plugin): checkpoint `step-4-focus-motion`
 
 Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Accessibility Meetup, 3 December 2026).
 
-**You are on `step-3-editor`.** edit.js: an editable title, a heading-level control limited to 2 to 6, a warning when the title is empty.
+**You are on `step-4-focus-motion`.** A visible focus style, a chevron that survives forced-colors mode, reduced motion respected.
 
 | Branch | What it adds |
 | --- | --- |
 | `step-0` | The scaffolded block: it runs, and outputs the title and panel as plain text. |
 | `step-1-markup` | render.php outputs a heading that contains a button, then a panel. |
 | `step-2-state` | aria-expanded, aria-controls and hidden, driven by one Interactivity API action. |
-| **`step-3-editor`** | edit.js: an editable title, a heading-level control limited to 2 to 6, a warning when the title is empty. |
-| `step-4-focus-motion` | A visible focus style, a chevron that survives forced-colors mode, reduced motion respected. |
+| `step-3-editor` | edit.js: an editable title, a heading-level control limited to 2 to 6, a warning when the title is empty. |
+| **`step-4-focus-motion`** | A visible focus style, a chevron that survives forced-colors mode, reduced motion respected. |
 | `step-5-test` | No new block code. The keyboard pass written down as a Playwright test. |
 | `step-6-warn` | Colour support, rules.js and the pre-publish panel. One shared test for "this item has no title". |
 | `step-7-block` | BLOCK_PUBLISHING set to true: publishing is locked while a rule fails. |
