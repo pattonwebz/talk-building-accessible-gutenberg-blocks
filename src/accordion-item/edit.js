@@ -9,6 +9,8 @@ import {
 } from '@wordpress/block-editor';
 import { Notice, PanelBody, ToggleControl } from '@wordpress/components';
 
+import { hasVisibleText } from './rules';
+
 // No level 1, and no "paragraph" option: the title is always a real heading.
 const LEVELS = [ 2, 3, 4, 5, 6 ];
 
@@ -73,7 +75,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</TagName>
-				{ ! title && (
+				{ /* Same test as the pre-publish rule and render.php. */ }
+				{ ! hasVisibleText( title ) && (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'Add a title. Without one this item is not shown.',

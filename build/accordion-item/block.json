@@ -22,10 +22,17 @@
   },
   "supports": {
     "html": false,
-    "interactivity": true
+    "interactivity": true,
+    "color": {
+      "text": true,
+      "background": true
+    }
   },
   "textdomain": "talk-accordion",
-  "editorScript": "file:./index.js",
+  "editorScript": [
+    "file:./index.js",
+    "file:./checks.js"
+  ],
   "style": "file:./style-index.css",
   "render": "file:./render.php",
   "viewScriptModule": "file:./view.js"

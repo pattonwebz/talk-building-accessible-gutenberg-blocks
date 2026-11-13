@@ -8,8 +8,14 @@
 
 $title = isset( $attributes['title'] ) ? $attributes['title'] : '';
 
-// No title, no button. Never output a control with no name.
-if ( '' === trim( wp_strip_all_tags( $title ) ) ) {
+// No title means the button would have no accessible name. Output nothing.
+// "No title" is judged the way hasVisibleText() in rules.js judges it, so the
+// editor and the front end never disagree: strip the tags, then strip what a
+// reader cannot see (Unicode whitespace and separators, control characters,
+// format characters such as the zero-width space, soft hyphen and BOM, and
+// combining marks on their own). A plain trim() only knows ASCII spaces, so a
+// title pasted from Word as U+00A0 would render a button with no name.
+if ( '' === (string) preg_replace( '/[\p{Z}\p{Cc}\p{Cf}\p{M}]+/u', '', wp_strip_all_tags( $title ) ) ) {
 	return;
 }
 
