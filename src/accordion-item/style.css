@@ -1,0 +1,23 @@
+.talk-accordion__heading {
+	margin: 0;
+}
+
+/* Reset the button's look, property by property. */
+.talk-accordion__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	inline-size: 100%;
+	padding: 0.75rem 1rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.talk-accordion__panel {
+	padding: 0 1rem 1rem;
+}

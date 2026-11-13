@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "talk/carousel-demo",
+	"title": "Carousel (talk demo)",
+	"category": "design",
+	"icon": "slides",
+	"description": "A carousel with a switch between a typical broken build and an accessible one. For demonstration only.",
+	"attributes": {
+		"label": { "type": "string", "default": "Featured" },
+		"accessible": { "type": "boolean", "default": false },
+		"autoplay": { "type": "boolean", "default": false }
+	},
+	"supports": { "html": false },
+	"textdomain": "talk-accordion",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

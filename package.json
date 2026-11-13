@@ -1,0 +1,14 @@
+{
+	"name": "talk-accordion",
+	"version": "0.4.1",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"test:unit": "node --test tests/carousel.test.mjs"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "latest",
+		"jsdom": "^31.0.1"
+	}
+}

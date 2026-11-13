@@ -1,0 +1,248 @@
+<?php
+/**
+ * Demo content for the talk, created once when the plugin is activated.
+ *
+ * Why this exists: render.php outputs nothing for an item with no title, and
+ * the title field is not built until step 3. Without ready-made content the
+ * block shows nothing on the early checkpoint branches, on stage or in
+ * WordPress Playground. Keep this file on every branch, including step-0.
+ *
+ * The pages ask for fixed IDs so the Playground blueprints can link straight
+ * to them. On a site where an ID is taken WordPress picks another, so find
+ * the pages by their slugs there.
+ *
+ *   9101  /accordion-demo/         the block built live (and the Playwright test)
+ *   9102  /broken-accordion-demo/  the div accordion from the opening
+ *   9103  /carousel-demo/          the broken and the fixed carousel, side by side
+ *   9104  draft post               two problems for the real-time checks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Create the demo pages if they are not there yet.
+ */
+function talk_accordion_seed_demo_content() {
+	$items = array(
+		array(
+			'id'      => 9101,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'accordion-demo',
+			'title'   => 'Accordion demo',
+			'content' => talk_accordion_demo_accordion(),
+		),
+		array(
+			'id'      => 9102,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'broken-accordion-demo',
+			'title'   => 'Broken accordion demo',
+			'content' => talk_accordion_demo_broken(),
+		),
+		array(
+			'id'      => 9103,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'carousel-demo',
+			'title'   => 'Carousel demo',
+			'content' => talk_accordion_demo_carousel(),
+		),
+		array(
+			'id'      => 9104,
+			'type'    => 'post',
+			'status'  => 'draft',
+			'slug'    => 'real-time-checks-demo',
+			'title'   => 'Real-time checks demo',
+			'content' => talk_accordion_demo_checks(),
+		),
+	);
+
+	// The broken accordion needs its onclick attribute and style element kept as written.
+	kses_remove_filters();
+
+	foreach ( $items as $item ) {
+		$existing = get_posts(
+			array(
+				'name'        => $item['slug'],
+				'post_type'   => $item['type'],
+				'post_status' => 'any',
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		);
+		if ( $existing ) {
+			continue;
+		}
+
+		wp_insert_post(
+			array(
+				'import_id'    => $item['id'],
+				'post_type'    => $item['type'],
+				'post_status'  => $item['status'],
+				'post_name'    => $item['slug'],
+				'post_title'   => $item['title'],
+				'post_content' => wp_slash( $item['content'] ),
+			)
+		);
+	}
+
+	kses_init();
+}
+
+/**
+ * The page the live build is tested on: a link before, two items, a link
+ * inside the first panel, a link after, and enough height to scroll.
+ */
+function talk_accordion_demo_accordion() {
+	return <<<'HTML'
+<!-- wp:paragraph -->
+<p>Need something else? <a href="#contact">Contact support</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Account help</h2>
+<!-- /wp:heading -->
+
+<!-- wp:talk/accordion-item {"title":"How do I reset my password?"} -->
+<!-- wp:paragraph -->
+<p>Use the <a href="#reset">reset link</a> on the sign-in page. It sends an email with a link that works for one hour.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/accordion-item -->
+
+<!-- wp:talk/accordion-item {"title":"How do I change my email address?"} -->
+<!-- wp:paragraph -->
+<p>Open your profile, choose Edit, and enter the new address. We ask you to confirm it before it replaces the old one.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/accordion-item -->
+
+<!-- wp:paragraph -->
+<p>Still stuck? <a href="#guides">Read the full guides</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:spacer {"height":"900px"} -->
+<div style="height:900px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:paragraph -->
+<p>End of the page. The space above is here so that the Down arrow has somewhere to scroll.</p>
+<!-- /wp:paragraph -->
+HTML;
+}
+
+/**
+ * The opening demo: looks fine, works with a mouse, fails everyone else.
+ * The same markup as broken.html, between two links so Tab has somewhere to go.
+ */
+function talk_accordion_demo_broken() {
+	return <<<'HTML'
+<!-- wp:paragraph -->
+<p>Need something else? <a href="#contact">Contact support</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Account help</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div class="accordion-item">
+	<div class="accordion-title" onclick="this.nextElementSibling.classList.toggle('is-open')">
+		How do I reset my password?
+	</div>
+	<div class="accordion-content">
+		<p>Use the <a href="#reset">reset link</a> on the sign-in page.</p>
+	</div>
+</div>
+<style>
+	.accordion-title { cursor: pointer; font-weight: 700; padding: 0.75rem 1rem; }
+	.accordion-content { display: none; padding: 0 1rem 1rem; }
+	.accordion-content.is-open { display: block; }
+</style>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Still stuck? <a href="#guides">Read the full guides</a>.</p>
+<!-- /wp:paragraph -->
+HTML;
+}
+
+/**
+ * Both carousels on one page, so there is no toggling and reloading on stage.
+ * The fixed one has autoplay turned on so the pause button is there to show.
+ */
+function talk_accordion_demo_carousel() {
+	$slides = '';
+	$quotes = array(
+		'Faster to edit' => 'Our editors publish in half the time they used to.',
+		'Easier to read' => 'Support requests about the help pages have dropped.',
+		'Works for everyone' => 'Our keyboard and screen reader testers finished every task.',
+	);
+	foreach ( $quotes as $heading => $text ) {
+		$slides .= <<<HTML
+<!-- wp:talk/carousel-slide -->
+<div class="wp-block-talk-carousel-slide talk-carousel__slide"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">{$heading}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>{$text}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:talk/carousel-slide -->
+
+
+HTML;
+	}
+	$slides = rtrim( $slides );
+
+	return <<<HTML
+<!-- wp:paragraph -->
+<p><a href="#before">A link before the carousels</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Broken version</h2>
+<!-- /wp:heading -->
+
+<!-- wp:talk/carousel-demo {"label":"Customer stories","accessible":false} -->
+{$slides}
+<!-- /wp:talk/carousel-demo -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fixed version</h2>
+<!-- /wp:heading -->
+
+<!-- wp:talk/carousel-demo {"label":"Customer stories","accessible":true,"autoplay":true} -->
+{$slides}
+<!-- /wp:talk/carousel-demo -->
+
+<!-- wp:paragraph -->
+<p><a href="#after">A link after the carousels</a>.</p>
+<!-- /wp:paragraph -->
+HTML;
+}
+
+/**
+ * A draft, so the pre-publish panel appears. One item has pale grey text on
+ * white (both set as custom colours), the other has no title.
+ */
+function talk_accordion_demo_checks() {
+	return <<<'HTML'
+<!-- wp:paragraph -->
+<p>This draft has two problems for the real-time checks to find. Press Publish to see them listed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:talk/accordion-item {"title":"What are your opening hours?","style":{"color":{"text":"#bbbbbb","background":"#ffffff"}}} -->
+<!-- wp:paragraph -->
+<p>Nine to five, Monday to Friday.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/accordion-item -->
+
+<!-- wp:talk/accordion-item -->
+<!-- wp:paragraph -->
+<p>This item has no title, so visitors never see it.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/accordion-item -->
+HTML;
+}

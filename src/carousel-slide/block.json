@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "talk/carousel-slide",
+	"title": "Carousel Slide (talk demo)",
+	"category": "design",
+	"icon": "slides",
+	"parent": [ "talk/carousel-demo" ],
+	"description": "One slide of the demo carousel.",
+	"supports": { "html": false, "reusable": false },
+	"textdomain": "talk-accordion",
+	"editorScript": "file:./index.js"
+}

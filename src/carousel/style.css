@@ -1,0 +1,62 @@
+.talk-carousel {
+	position: relative;
+	border: 1px solid currentColor;
+	padding: 1rem 3.5rem;
+}
+
+.talk-carousel__slide {
+	min-block-size: 8rem;
+}
+
+/* Editor: slides stacked with a divider, all reachable. */
+.talk-carousel.is-editing .talk-carousel__slide + .talk-carousel__slide {
+	border-block-start: 1px dashed currentColor;
+	margin-block-start: 1rem;
+	padding-block-start: 1rem;
+}
+
+/* ---------- Broken version ---------- */
+.talk-carousel__arrow {
+	position: absolute;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+	font-size: 2rem;
+	cursor: pointer;
+	user-select: none;
+}
+
+.talk-carousel__arrow--prev {
+	inset-inline-start: 1rem;
+}
+
+.talk-carousel__arrow--next {
+	inset-inline-end: 1rem;
+}
+
+/* ---------- Fixed version ---------- */
+.talk-carousel--fixed {
+	padding: 1rem;
+}
+
+/* Controls come first in the markup, so they are first in the tab order. */
+.talk-carousel__controls {
+	display: flex;
+	gap: 0.5rem;
+	margin-block-end: 1rem;
+}
+
+.talk-carousel__controls button {
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+	padding: 0.25rem 0.75rem;
+	border: 1px solid currentColor;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.talk-carousel__controls button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}

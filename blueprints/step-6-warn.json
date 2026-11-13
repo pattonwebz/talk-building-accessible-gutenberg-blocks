@@ -1,0 +1,31 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Accessible blocks talk: step-6-warn",
+		"author": "pattonwebz",
+		"description": "Step 6. A draft with two problems. Press Publish to see the Accessibility panel."
+	},
+	"landingPage": "/wp-admin/post.php?post=9104&action=edit",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.1"
+	},
+	"steps": [
+		{
+			"step": "login"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/pattonwebz/talk-accordion",
+				"ref": "step-6-warn",
+				"refType": "branch",
+				"path": "/"
+			},
+			"options": {
+				"activate": true
+			}
+		}
+	]
+}
