@@ -1,8 +1,8 @@
-# Talk Accordion (demo plugin): checkpoint `step-6-warn`
+# Talk Accordion (demo plugin): checkpoint `step-7-block`
 
 Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Accessibility Meetup, 3 December 2026).
 
-**You are on `step-6-warn`.** Colour support, rules.js and the pre-publish panel. One shared test for "this item has no title".
+**You are on `step-7-block`.** BLOCK_PUBLISHING set to true: publishing is locked while a rule fails.
 
 | Branch | What it adds |
 | --- | --- |
@@ -12,8 +12,8 @@ Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Ac
 | `step-3-editor` | edit.js: an editable title, a heading-level control limited to 2 to 6, a warning when the title is empty. |
 | `step-4-focus-motion` | A visible focus style, a chevron that survives forced-colors mode, reduced motion respected. |
 | `step-5-test` | No new block code. The keyboard pass written down as a Playwright test. |
-| **`step-6-warn`** | Colour support, rules.js and the pre-publish panel. One shared test for "this item has no title". |
-| `step-7-block` | BLOCK_PUBLISHING set to true: publishing is locked while a rule fails. |
+| `step-6-warn` | Colour support, rules.js and the pre-publish panel. One shared test for "this item has no title". |
+| **`step-7-block`** | BLOCK_PUBLISHING set to true: publishing is locked while a rule fails. |
 
 `main` is the finished plugin and is the same code as `step-6-warn`. Compare any two steps with `git diff step-1-markup step-2-state -- src`.
 

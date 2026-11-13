@@ -27,7 +27,7 @@ import { collectIssues, paletteFromSettings, MIN_CONTRAST } from './rules';
  * false (default): warn in the pre-publish panel only.
  * true: also block publishing. In a real plugin, make this a site setting.
  */
-const BLOCK_PUBLISHING = false;
+const BLOCK_PUBLISHING = true;
 
 const LOCK_NAME = 'talk-accordion-a11y';
 const NOTICE_ID = 'talk-accordion-a11y';
