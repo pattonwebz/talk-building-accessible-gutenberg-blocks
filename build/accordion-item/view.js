@@ -1,0 +1,1 @@
+import{getContext as t,store as o}from"@wordpress/interactivity";o("talk/accordion",{actions:{toggle(){const o=t();o.isOpen=!o.isOpen}}});
