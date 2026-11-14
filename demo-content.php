@@ -19,6 +19,7 @@
  *   9105  /dialog-demo/            the broken and the fixed dialog
  *   9106  /image-compare-demo/     the broken and the fixed image comparison
  *   9107  /filter-list-demo/       the broken and the fixed filterable list
+ *   9108  /countdown-demo/         the broken and the fixed countdown
  *   9110  draft post               a dialog and a comparison with problems for the checks
  */
 
@@ -86,6 +87,14 @@ function talk_accordion_seed_demo_content() {
 			'slug'    => 'filter-list-demo',
 			'title'   => 'Filterable list demo',
 			'content' => talk_accordion_demo_filter_list(),
+		),
+		array(
+			'id'      => 9108,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'countdown-demo',
+			'title'   => 'Countdown demo',
+			'content' => talk_accordion_demo_countdown(),
 		),
 		array(
 			'id'      => 9110,
@@ -401,6 +410,25 @@ function talk_accordion_demo_filter_list() {
 HTML;
 	};
 	return talk_accordion_demo_pair( $filter( false ), $filter( true ) );
+}
+
+/**
+ * The same countdown twice, to a moment ten days after activation, in the
+ * site's time zone and with no zone in the string, as the editor saves it.
+ */
+function talk_accordion_demo_countdown() {
+	$target    = wp_date( 'Y-m-d\TH:i:s', time() + 10 * DAY_IN_SECONDS + 4 * HOUR_IN_SECONDS );
+	$countdown = static function ( $accessible ) use ( $target ) {
+		$attributes = wp_json_encode(
+			array(
+				'target'     => $target,
+				'label'      => 'Registration closes',
+				'accessible' => $accessible,
+			)
+		);
+		return "<!-- wp:talk/countdown {$attributes} /-->";
+	};
+	return talk_accordion_demo_pair( $countdown( false ), $countdown( true ) );
 }
 
 /**
