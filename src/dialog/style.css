@@ -1,0 +1,76 @@
+.talk-dialog__trigger,
+.talk-dialog__close {
+	min-block-size: 2.75rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid currentColor;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.talk-dialog__trigger {
+	display: inline-block;
+}
+
+.talk-dialog__trigger:focus-visible,
+.talk-dialog__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.talk-dialog__dialog {
+	box-sizing: border-box;
+	inline-size: min(32rem, calc(100vw - 2rem));
+	padding: 1.5rem;
+	border: 1px solid currentColor;
+}
+
+/* The real backdrop: only a dialog opened with showModal() has one. */
+.talk-dialog__dialog::backdrop {
+	background: rgb(0 0 0 / 0.6);
+}
+
+.talk-dialog__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-block-end: 1rem;
+}
+
+.talk-dialog__title {
+	margin: 0;
+	font-size: 1.5em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* ---------- Broken version: made to look the same ---------- */
+.talk-dialog__backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgb(0 0 0 / 0.6);
+}
+
+.talk-dialog--broken .talk-dialog__dialog[open] {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	block-size: fit-content;
+	margin: auto;
+}
+
+.talk-dialog--broken .talk-dialog__close {
+	min-block-size: 0;
+	padding: 0 0.25rem;
+	border: 0;
+	font-size: 1.75rem;
+	line-height: 1;
+}
+
+/* ---------- Editor: the dialog is an ordinary box, always open ---------- */
+.talk-dialog.is-editing .talk-dialog__dialog {
+	margin-block-start: 1rem;
+}

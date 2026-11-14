@@ -5,7 +5,8 @@
  * Why this exists: render.php outputs nothing for an item with no title, and
  * the title field is not built until step 3. Without ready-made content the
  * block shows nothing on the early checkpoint branches, on stage or in
- * WordPress Playground. Keep this file on every branch, including step-0.
+ * WordPress Playground. Each checkpoint branch keeps its own copy of this file, with only the
+ * pages that exist at that step: do not paste this file onto earlier branches.
  *
  * The pages ask for fixed IDs so the Playground blueprints can link straight
  * to them. On a site where an ID is taken WordPress picks another, so find
@@ -15,6 +16,7 @@
  *   9102  /broken-accordion-demo/  the div accordion from the opening
  *   9103  /carousel-demo/          the broken and the fixed carousel, side by side
  *   9104  draft post               two problems for the real-time checks
+ *   9105  /dialog-demo/            the broken and the fixed dialog
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -58,6 +60,14 @@ function talk_accordion_seed_demo_content() {
 			'title'   => 'Real-time checks demo',
 			'content' => talk_accordion_demo_checks(),
 		),
+		array(
+			'id'      => 9105,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'dialog-demo',
+			'title'   => 'Dialog demo',
+			'content' => talk_accordion_demo_dialog(),
+		),
 	);
 
 	// The broken accordion needs its onclick attribute and style element kept as written.
@@ -99,11 +109,11 @@ function talk_accordion_seed_demo_content() {
 function talk_accordion_demo_accordion() {
 	return <<<'HTML'
 <!-- wp:paragraph -->
-<p>Need something else? <a href="#contact">Contact support</a>.</p>
+<p id="contact">Need something else? <a href="#contact">Contact support</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Account help</h2>
+<h2 class="wp-block-heading" id="reset">Account help</h2>
 <!-- /wp:heading -->
 
 <!-- wp:talk/accordion-item {"title":"How do I reset my password?"} -->
@@ -119,7 +129,7 @@ function talk_accordion_demo_accordion() {
 <!-- /wp:talk/accordion-item -->
 
 <!-- wp:paragraph -->
-<p>Still stuck? <a href="#guides">Read the full guides</a>.</p>
+<p id="guides">Still stuck? <a href="#guides">Read the full guides</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:spacer {"height":"900px"} -->
@@ -139,11 +149,11 @@ HTML;
 function talk_accordion_demo_broken() {
 	return <<<'HTML'
 <!-- wp:paragraph -->
-<p>Need something else? <a href="#contact">Contact support</a>.</p>
+<p id="contact">Need something else? <a href="#contact">Contact support</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Account help</h2>
+<h2 class="wp-block-heading" id="reset">Account help</h2>
 <!-- /wp:heading -->
 
 <!-- wp:html -->
@@ -163,7 +173,7 @@ function talk_accordion_demo_broken() {
 <!-- /wp:html -->
 
 <!-- wp:paragraph -->
-<p>Still stuck? <a href="#guides">Read the full guides</a>.</p>
+<p id="guides">Still stuck? <a href="#guides">Read the full guides</a>.</p>
 <!-- /wp:paragraph -->
 HTML;
 }
@@ -198,7 +208,7 @@ HTML;
 
 	return <<<HTML
 <!-- wp:paragraph -->
-<p><a href="#before">A link before the carousels</a>.</p>
+<p id="before"><a href="#before">A link before the carousels</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -218,7 +228,7 @@ HTML;
 <!-- /wp:talk/carousel-demo -->
 
 <!-- wp:paragraph -->
-<p><a href="#after">A link after the carousels</a>.</p>
+<p id="after"><a href="#after">A link after the carousels</a>.</p>
 <!-- /wp:paragraph -->
 HTML;
 }
@@ -245,4 +255,62 @@ function talk_accordion_demo_checks() {
 <!-- /wp:paragraph -->
 <!-- /wp:talk/accordion-item -->
 HTML;
+}
+
+/**
+ * Wrap a broken and a fixed copy of one block in the page every demo of the
+ * blocks core does not ship uses: a link before, two headings, a link after.
+ * The links give Tab somewhere to come from and go to.
+ *
+ * @param string $broken Block markup with "accessible":false.
+ * @param string $fixed  Block markup with "accessible":true.
+ * @param string $fixed_id Optional id for the "Fixed version" heading, a target for a link inside the demo.
+ */
+function talk_accordion_demo_pair( $broken, $fixed, $fixed_id = '' ) {
+	$fixed_anchor = '' === $fixed_id ? '' : ' id="' . $fixed_id . '"';
+	return <<<HTML
+<!-- wp:paragraph -->
+<p id="before"><a href="#before">A link before the demos</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Broken version</h2>
+<!-- /wp:heading -->
+
+{$broken}
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading"{$fixed_anchor}>Fixed version</h2>
+<!-- /wp:heading -->
+
+{$fixed}
+
+<!-- wp:paragraph -->
+<p id="after"><a href="#after">A link after the demos</a>.</p>
+<!-- /wp:paragraph -->
+HTML;
+}
+
+/**
+ * The same dialog twice. It has a link inside, so there is something to Tab
+ * to, and the page has links behind it, so a missing focus trap shows.
+ */
+function talk_accordion_demo_dialog() {
+	$dialog = static function ( $accessible ) {
+		$attributes = wp_json_encode(
+			array(
+				'triggerLabel' => 'Delivery details',
+				'title'        => 'Delivery details',
+				'accessible'   => $accessible,
+			)
+		);
+		return <<<HTML
+<!-- wp:talk/dialog {$attributes} -->
+<!-- wp:paragraph -->
+<p>Orders placed before 2 pm are sent the same day. See the <a href="#rates">delivery rates</a> for other countries.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/dialog -->
+HTML;
+	};
+	return talk_accordion_demo_pair( $dialog( false ), $dialog( true ), 'rates' );
 }

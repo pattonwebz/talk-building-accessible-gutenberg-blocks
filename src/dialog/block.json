@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "talk/dialog",
+	"title": "Dialog (talk demo)",
+	"category": "design",
+	"icon": "admin-comments",
+	"description": "A button that opens a modal dialog. Has a switch between a typical broken build and an accessible one.",
+	"attributes": {
+		"triggerLabel": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"accessible": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "interactivity": true },
+	"textdomain": "talk-accordion",
+	"editorScript": [ "file:./index.js", "file:../shared/checks.js" ],
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}

@@ -1,0 +1,1 @@
+import{getContext as e,getElement as o,store as t}from"@wordpress/interactivity";t("talk/dialog",{actions:{open(){const{ref:e}=o(),t=e.closest(".talk-dialog")?.querySelector("dialog");t&&!t.open&&t.showModal()},openBroken(){e().isOpen=!0},closeBroken(){e().isOpen=!1}}});
