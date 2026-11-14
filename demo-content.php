@@ -20,6 +20,7 @@
  *   9106  /image-compare-demo/     the broken and the fixed image comparison
  *   9107  /filter-list-demo/       the broken and the fixed filterable list
  *   9108  /countdown-demo/         the broken and the fixed countdown
+ *   9109  /rating-demo/            the broken and the fixed star rating
  *   9110  draft post               a dialog and a comparison with problems for the checks
  */
 
@@ -95,6 +96,14 @@ function talk_accordion_seed_demo_content() {
 			'slug'    => 'countdown-demo',
 			'title'   => 'Countdown demo',
 			'content' => talk_accordion_demo_countdown(),
+		),
+		array(
+			'id'      => 9109,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'rating-demo',
+			'title'   => 'Star rating demo',
+			'content' => talk_accordion_demo_rating(),
 		),
 		array(
 			'id'      => 9110,
@@ -429,6 +438,16 @@ function talk_accordion_demo_countdown() {
 		return "<!-- wp:talk/countdown {$attributes} /-->";
 	};
 	return talk_accordion_demo_pair( $countdown( false ), $countdown( true ) );
+}
+
+/**
+ * The same rating twice. A half star, so the two versions have to show it.
+ */
+function talk_accordion_demo_rating() {
+	return talk_accordion_demo_pair(
+		'<!-- wp:talk/rating {"rating":3.5,"accessible":false} /-->',
+		'<!-- wp:talk/rating {"rating":3.5,"accessible":true} /-->'
+	);
 }
 
 /**

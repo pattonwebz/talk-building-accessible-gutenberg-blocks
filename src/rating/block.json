@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "talk/rating",
+	"title": "Star Rating (talk demo)",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "A rating out of five, shown as stars. Has a switch between a typical broken build and an accessible one.",
+	"attributes": {
+		"rating": { "type": "number", "default": 4 },
+		"accessible": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false },
+	"textdomain": "talk-accordion",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,38 @@
+.talk-rating {
+	font-size: 1.5em;
+	line-height: 1;
+}
+
+/* ---------- Fixed version ----------
+   Five outline stars, with five solid stars on top cut off at the rating.
+   Both are the text colour: full and empty differ by shape, not by colour,
+   so nothing is lost in forced-colors mode or to anyone who cannot tell the
+   two colours apart (1.4.1). */
+.talk-rating__stars {
+	position: relative;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.talk-rating__full {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	overflow: hidden;
+}
+
+/* ---------- Broken version: colour is the only difference ---------- */
+.talk-rating__star {
+	color: #d0d0d0;
+}
+
+.talk-rating__star.is-on {
+	color: #f5b301;
+}
+
+.talk-rating__star.is-half {
+	background: linear-gradient(to right, #f5b301 50%, #d0d0d0 50%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
