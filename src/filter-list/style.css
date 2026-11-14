@@ -1,0 +1,32 @@
+.talk-filter__label {
+	display: block;
+	margin: 0 0 0.25rem;
+	font-weight: 700;
+}
+
+.talk-filter__input {
+	box-sizing: border-box;
+	inline-size: min(100%, 24rem);
+	min-block-size: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid currentColor;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+
+.talk-filter__input:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Room is kept for the count, so the list does not jump when it appears. */
+.talk-filter__status {
+	min-block-size: 1.5em;
+	margin: 0.5rem 0;
+}
+
+/* A theme that sets `display` on list items would otherwise undo `hidden`. */
+.talk-filter__items li[hidden] {
+	display: none;
+}

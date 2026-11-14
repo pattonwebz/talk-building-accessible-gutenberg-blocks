@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Talk Accordion (demo)
- * Description:       Demo blocks for the talk "How to Code Accessible Gutenberg Blocks": an accordion item, plus a carousel, dialog and image comparison, each with a broken and a fixed version.
+ * Description:       Demo blocks for the talk "How to Code Accessible Gutenberg Blocks": an accordion item, plus a carousel, dialog, image comparison and filterable list, each with a broken and a fixed version.
  * Version:           0.5.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
@@ -40,6 +40,7 @@ add_action(
 			// Blocks core does not ship, each with a broken and a fixed version.
 			'dialog',
 			'image-compare',
+			'filter-list',
 		);
 		foreach ( $blocks as $block ) {
 			register_block_type( __DIR__ . '/build/' . $block );

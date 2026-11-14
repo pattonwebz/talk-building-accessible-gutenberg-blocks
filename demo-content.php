@@ -18,6 +18,7 @@
  *   9104  draft post               two problems for the real-time checks
  *   9105  /dialog-demo/            the broken and the fixed dialog
  *   9106  /image-compare-demo/     the broken and the fixed image comparison
+ *   9107  /filter-list-demo/       the broken and the fixed filterable list
  *   9110  draft post               a dialog and a comparison with problems for the checks
  */
 
@@ -77,6 +78,14 @@ function talk_accordion_seed_demo_content() {
 			'slug'    => 'image-compare-demo',
 			'title'   => 'Image comparison demo',
 			'content' => talk_accordion_demo_image_compare(),
+		),
+		array(
+			'id'      => 9107,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'filter-list-demo',
+			'title'   => 'Filterable list demo',
+			'content' => talk_accordion_demo_filter_list(),
 		),
 		array(
 			'id'      => 9110,
@@ -352,6 +361,46 @@ function talk_accordion_demo_image_compare() {
 		return "<!-- wp:talk/image-compare {$attributes} /-->";
 	};
 	return talk_accordion_demo_pair( $compare( false ), $compare( true ) );
+}
+
+/**
+ * The same list twice: the success criteria the talk names.
+ */
+function talk_accordion_demo_filter_list() {
+	$criteria = array(
+		'1.1.1 Non-text Content',
+		'1.3.1 Info and Relationships',
+		'1.4.1 Use of Color',
+		'1.4.3 Contrast (Minimum)',
+		'2.1.1 Keyboard',
+		'2.2.2 Pause, Stop, Hide',
+		'2.4.7 Focus Visible',
+		'2.5.7 Dragging Movements',
+		'4.1.2 Name, Role, Value',
+		'4.1.3 Status Messages',
+	);
+	$items = '';
+	foreach ( $criteria as $criterion ) {
+		$items .= "<!-- wp:list-item -->\n<li>{$criterion}</li>\n<!-- /wp:list-item -->\n\n";
+	}
+	$items = rtrim( $items );
+
+	$filter = static function ( $accessible ) use ( $items ) {
+		$attributes = wp_json_encode(
+			array(
+				'label'      => 'Filter the success criteria',
+				'accessible' => $accessible,
+			)
+		);
+		return <<<HTML
+<!-- wp:talk/filter-list {$attributes} -->
+<!-- wp:list -->
+<ul class="wp-block-list">{$items}</ul>
+<!-- /wp:list -->
+<!-- /wp:talk/filter-list -->
+HTML;
+	};
+	return talk_accordion_demo_pair( $filter( false ), $filter( true ) );
 }
 
 /**

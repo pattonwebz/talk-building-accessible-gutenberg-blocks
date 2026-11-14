@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "talk/filter-list",
+  "title": "Filterable List (talk demo)",
+  "category": "widgets",
+  "icon": "filter",
+  "description": "A list with a search field that filters it as the visitor types. Has a switch between a typical broken build and an accessible one.",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Filter this list"
+    },
+    "accessible": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "textdomain": "talk-accordion",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}
