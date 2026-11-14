@@ -17,6 +17,8 @@
  *   9103  /carousel-demo/          the broken and the fixed carousel, side by side
  *   9104  draft post               two problems for the real-time checks
  *   9105  /dialog-demo/            the broken and the fixed dialog
+ *   9106  /image-compare-demo/     the broken and the fixed image comparison
+ *   9110  draft post               a dialog and a comparison with problems for the checks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -67,6 +69,22 @@ function talk_accordion_seed_demo_content() {
 			'slug'    => 'dialog-demo',
 			'title'   => 'Dialog demo',
 			'content' => talk_accordion_demo_dialog(),
+		),
+		array(
+			'id'      => 9106,
+			'type'    => 'page',
+			'status'  => 'publish',
+			'slug'    => 'image-compare-demo',
+			'title'   => 'Image comparison demo',
+			'content' => talk_accordion_demo_image_compare(),
+		),
+		array(
+			'id'      => 9110,
+			'type'    => 'post',
+			'status'  => 'draft',
+			'slug'    => 'more-checks-demo',
+			'title'   => 'Dialog and comparison checks demo',
+			'content' => talk_accordion_demo_more_checks(),
 		),
 	);
 
@@ -313,4 +331,53 @@ function talk_accordion_demo_dialog() {
 HTML;
 	};
 	return talk_accordion_demo_pair( $dialog( false ), $dialog( true ), 'rates' );
+}
+
+/**
+ * The same two drawings twice. They ship with the plugin, so the demo needs
+ * no media library and works in WordPress Playground.
+ */
+function talk_accordion_demo_image_compare() {
+	$compare = static function ( $accessible ) {
+		$attributes = wp_json_encode(
+			array(
+				'beforeUrl'  => plugins_url( 'assets/before.svg', __FILE__ ),
+				'beforeAlt'  => 'An empty plot of bare earth behind a rope fence, under a grey sky.',
+				'afterUrl'   => plugins_url( 'assets/after.svg', __FILE__ ),
+				'afterAlt'   => 'The same plot with a small house, a tree and a lawn, under a blue sky.',
+				'label'      => 'Compare the plot before and after building',
+				'accessible' => $accessible,
+			)
+		);
+		return "<!-- wp:talk/image-compare {$attributes} /-->";
+	};
+	return talk_accordion_demo_pair( $compare( false ), $compare( true ) );
+}
+
+/**
+ * A draft, so the pre-publish panel appears. The dialog has button text but
+ * no title, and the comparison's "after" image has no alt text.
+ */
+function talk_accordion_demo_more_checks() {
+	$compare = wp_json_encode(
+		array(
+			'beforeUrl' => plugins_url( 'assets/before.svg', __FILE__ ),
+			'beforeAlt' => 'An empty plot of bare earth behind a rope fence, under a grey sky.',
+			'afterUrl'  => plugins_url( 'assets/after.svg', __FILE__ ),
+			'afterAlt'  => '',
+		)
+	);
+	return <<<HTML
+<!-- wp:paragraph -->
+<p>This draft has two problems for the checks to find. Press Publish to see them listed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:talk/dialog {"triggerLabel":"Delivery details"} -->
+<!-- wp:paragraph -->
+<p>This dialog has no title, so visitors never see it.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:talk/dialog -->
+
+<!-- wp:talk/image-compare {$compare} /-->
+HTML;
 }

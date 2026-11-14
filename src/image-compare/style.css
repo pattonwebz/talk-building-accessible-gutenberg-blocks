@@ -1,0 +1,86 @@
+.talk-compare__label {
+	display: block;
+	margin: 0 0 0.5rem;
+}
+
+.talk-compare__stage {
+	--talk-compare-pos: 50%;
+	position: relative;
+	overflow: hidden;
+}
+
+/* The before image sets the size. The after image lies on top of it and is
+   clipped from the left edge to the divider. */
+.talk-compare__img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+}
+
+.talk-compare__img--after {
+	position: absolute;
+	inset: 0;
+	block-size: 100%;
+	object-fit: cover;
+	clip-path: inset(0 0 0 var(--talk-compare-pos));
+}
+
+/* The range input covers the images and is transparent, not hidden: it is
+   still focusable, operable and announced. clip-path works in physical
+   directions, so the stage has dir="ltr" in the markup: the input and the
+   divider then run left to right on a right-to-left page as well. */
+.talk-compare__range {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+}
+
+/* The divider people see. Drawn with a background and borders, which are
+   replaced by system colours in forced-colors mode. */
+.talk-compare__handle {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: var(--talk-compare-pos);
+	inline-size: 4px;
+	translate: -50% 0;
+	background: #fff;
+	outline: 1px solid #000;
+	pointer-events: none;
+}
+
+.talk-compare__handle::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	box-sizing: border-box;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	translate: -50% -50%;
+	border: 2px solid #000;
+	border-radius: 50%;
+	background: #fff;
+}
+
+/* Visible focus (2.4.7): the input is transparent, so show it on the knob
+   and around the images. */
+.talk-compare__range:focus-visible + .talk-compare__handle::after {
+	outline: 3px solid #000;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #fff;
+}
+
+.talk-compare__stage:has(.talk-compare__range:focus-visible) {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ---------- Broken version: the handle itself takes the mouse ---------- */
+.talk-compare--broken .talk-compare__handle {
+	pointer-events: auto;
+	cursor: ew-resize;
+}

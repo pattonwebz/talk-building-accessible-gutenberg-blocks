@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "talk/image-compare",
+  "title": "Image Comparison (talk demo)",
+  "category": "media",
+  "icon": "image-flip-horizontal",
+  "description": "Two images with a divider the visitor moves to compare them. Has a switch between a typical broken build and an accessible one.",
+  "attributes": {
+    "beforeId": {
+      "type": "number"
+    },
+    "beforeUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "beforeAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "afterId": {
+      "type": "number"
+    },
+    "afterUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "afterAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": "Compare before and after"
+    },
+    "accessible": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "textdomain": "talk-accordion",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}
