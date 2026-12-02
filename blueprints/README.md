@@ -17,7 +17,7 @@ Also on every branch: the broken accordion at `/?page_id=9102` and both carousel
 ## Before sharing the links
 
 1. **The account is filled in as `pattonwebz`.** Change it in all 8 files if the repository lives somewhere
-   else: the URL is `https://github.com/pattonwebz/talk-accordion` and each file's `ref` is its own branch
+   else: the URL is `https://github.com/pattonwebz/talk-building-accessible-gutenberg-blocks` and each file's `ref` is its own branch
    name (`step-0` … `step-7-block`).
 2. **Each `meta` block must have `author` as well as `title`, or Playground refuses to boot.** This is not
    decoration: `meta.required` in the live schema is `["title","author"]`, and without it the site shows
@@ -26,7 +26,7 @@ Also on every branch: the broken accordion at `/?page_id=9102` and both carousel
 3. Commit the `build/` folder on every branch. Playground does not run a build.
 4. A link looks like `https://playground.wordpress.net/?blueprint-url=` followed by the raw URL of the JSON
    file.
-5. The repository `pattonwebz/talk-accordion` and its eight branches have to exist before the links work:
+5. The repository `pattonwebz/talk-building-accessible-gutenberg-blocks` and its eight branches have to exist before the links work:
    the install step fetches them from GitHub. A git-installed plugin's folder is named from its URL and ref,
    so never add an `activatePlugin` step keyed on `talk-accordion/talk-accordion.php` — use the
    `options.activate` already in these files.
@@ -44,14 +44,14 @@ Also on every branch: the broken accordion at `/?page_id=9102` and both carousel
 
 ## The one thing still missing: the repository
 
-The links cannot boot until `https://github.com/pattonwebz/talk-accordion` exists with branches
+The links cannot boot until `https://github.com/pattonwebz/talk-building-accessible-gutenberg-blocks` exists with branches
 `step-0`, `step-1-markup`, `step-2-state`, `step-3-editor`, `step-4-focus-motion`, `step-5-test`,
 `step-6-warn` and `step-7-block`, each carrying both `build/` and `demo-content.php`.
 
 Until then the boot stops at the install step with:
 
     Error when executing the blueprint step #2:
-    Authentication required to access private repository: https://github.com/pattonwebz/talk-accordion
+    Authentication required to access private repository: https://github.com/pattonwebz/talk-building-accessible-gutenberg-blocks
 
 That message is misleading — GitHub answers 404 for a repository that does not exist, and Playground reads
 any non-public answer as "private". It means "that repository is not reachable yet", not "your token is
