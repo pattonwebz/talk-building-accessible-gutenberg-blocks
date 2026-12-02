@@ -18,7 +18,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "git:directory",
-				"url": "https://github.com/pattonwebz/talk-accordion",
+				"url": "https://github.com/pattonwebz/talk-building-accessible-gutenberg-blocks",
 				"ref": "step-1-markup",
 				"refType": "branch",
 				"path": "/"
