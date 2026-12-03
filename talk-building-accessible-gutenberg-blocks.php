@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name:       Talk Accordion (demo)
+ * Plugin Name:       Building Accessible Gutenberg Blocks (demo)
  * Description:       Demo blocks for the talk "How to Code Accessible Gutenberg Blocks": an accordion item, plus a carousel, dialog and image comparison, each with a broken and a fixed version.
  * Version:           0.5.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
- * Text Domain:       talk-accordion
+ * Text Domain:       talk-building-accessible-gutenberg-blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
