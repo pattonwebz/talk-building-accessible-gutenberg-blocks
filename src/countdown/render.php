@@ -43,10 +43,10 @@ if ( ! $accessible ) :
 endif;
 
 $units = array(
-	'days'    => array( __( 'day', 'talk-accordion' ), __( 'days', 'talk-accordion' ) ),
-	'hours'   => array( __( 'hour', 'talk-accordion' ), __( 'hours', 'talk-accordion' ) ),
-	'minutes' => array( __( 'minute', 'talk-accordion' ), __( 'minutes', 'talk-accordion' ) ),
-	'soon'    => __( 'Less than a minute', 'talk-accordion' ),
+	'days'    => array( __( 'day', 'talk-building-accessible-gutenberg-blocks' ), __( 'days', 'talk-building-accessible-gutenberg-blocks' ) ),
+	'hours'   => array( __( 'hour', 'talk-building-accessible-gutenberg-blocks' ), __( 'hours', 'talk-building-accessible-gutenberg-blocks' ) ),
+	'minutes' => array( __( 'minute', 'talk-building-accessible-gutenberg-blocks' ), __( 'minutes', 'talk-building-accessible-gutenberg-blocks' ) ),
+	'soon'    => __( 'Less than a minute', 'talk-building-accessible-gutenberg-blocks' ),
 );
 ?>
 <div
@@ -54,7 +54,7 @@ $units = array(
 	data-variant="fixed"
 	data-target="<?php echo esc_attr( $timestamp * 1000 ); ?>"
 	data-units="<?php echo esc_attr( wp_json_encode( $units ) ); ?>"
-	data-ended="<?php echo esc_attr__( 'This time has passed.', 'talk-accordion' ); ?>"
+	data-ended="<?php echo esc_attr__( 'This time has passed.', 'talk-building-accessible-gutenberg-blocks' ); ?>"
 >
 	<?php /* The date is the real information. It is plain text from the server, so it is there with scripts off and on a cached page. */ ?>
 	<p class="talk-countdown__label">

@@ -28,19 +28,19 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) => setAttributes( { accessible: value } ) }
 					help={ __(
 						'Off shows five stars told apart by colour alone. On shows one image with a text alternative.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				/>
-				<PanelBody title={ __( 'Settings', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Settings', 'talk-building-accessible-gutenberg-blocks' ) }>
 					{ /* The author picks a number. The text alternative is written
 					     from it, so there is nothing to forget and nothing to check. */ }
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Rating', 'talk-accordion' ) }
+						label={ __( 'Rating', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Out of 5. The text that screen readers announce is written for you.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						min={ 0 }
 						max={ MAX }
@@ -59,7 +59,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					role="img"
 					aria-label={ sprintf(
 						/* translators: 1: the rating, 2: the highest possible rating. */
-						__( 'Rated %1$s out of %2$s', 'talk-accordion' ),
+						__( 'Rated %1$s out of %2$s', 'talk-building-accessible-gutenberg-blocks' ),
 						rating,
 						MAX
 					) }

@@ -39,7 +39,7 @@ endif;
 
 $label = sprintf(
 	/* translators: 1: the rating, 2: the highest possible rating. */
-	__( 'Rated %1$s out of %2$s', 'talk-accordion' ),
+	__( 'Rated %1$s out of %2$s', 'talk-building-accessible-gutenberg-blocks' ),
 	number_format_i18n( $rating, floor( $rating ) === $rating ? 0 : 1 ),
 	number_format_i18n( $max )
 );

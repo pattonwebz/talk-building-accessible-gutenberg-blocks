@@ -21,10 +21,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) => setAttributes( { accessible: value } ) }
 					help={ __(
 						'Off shows digits that are announced every second. On shows the date as text and a quiet timer in words.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				/>
-				<PanelBody title={ __( 'Counts down to', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Counts down to', 'talk-building-accessible-gutenberg-blocks' ) }>
 					{ /* Core's picker: labelled fields and a keyboard-operable calendar. */ }
 					<DateTimePicker
 						currentDate={ target || undefined }
@@ -37,8 +37,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				<p className="talk-countdown__label">
 					<RichText
 						tagName="span"
-						aria-label={ __( 'Text before the date', 'talk-accordion' ) }
-						placeholder={ __( 'Ends', 'talk-accordion' ) }
+						aria-label={ __( 'Text before the date', 'talk-building-accessible-gutenberg-blocks' ) }
+						placeholder={ __( 'Ends', 'talk-building-accessible-gutenberg-blocks' ) }
 						allowedFormats={ [] }
 						value={ label }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
@@ -53,14 +53,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<p className="talk-countdown__note">
 						{ __(
 							'The time left is shown on the published page.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 					</p>
 				) : (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'Choose a date and time in the block settings. Without one this countdown is not shown.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 					</Notice>
 				) }

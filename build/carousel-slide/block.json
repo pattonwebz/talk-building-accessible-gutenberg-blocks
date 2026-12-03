@@ -13,6 +13,6 @@
     "html": false,
     "reusable": false
   },
-  "textdomain": "talk-accordion",
+  "textdomain": "talk-building-accessible-gutenberg-blocks",
   "editorScript": "file:./index.js"
 }

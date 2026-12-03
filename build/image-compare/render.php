@@ -40,12 +40,12 @@ endif;
 $label = isset( $attributes['label'] ) ? trim( wp_strip_all_tags( $attributes['label'] ) ) : '';
 if ( ! talk_accordion_has_visible_text( $label ) ) {
 	// A range input with no label has no name. Fall back to a generic one.
-	$label = __( 'Compare before and after', 'talk-accordion' );
+	$label = __( 'Compare before and after', 'talk-building-accessible-gutenberg-blocks' );
 }
 
 $range_id = wp_unique_id( 'talk-compare-range-' );
 /* translators: 1: how much of the before image shows, 2: how much of the after image shows. */
-$valuetext = __( '%1$d percent before, %2$d percent after', 'talk-accordion' );
+$valuetext = __( '%1$d percent before, %2$d percent after', 'talk-building-accessible-gutenberg-blocks' );
 ?>
 <div
 	<?php echo get_block_wrapper_attributes( array( 'class' => 'talk-compare talk-compare--fixed' ) ); ?>
