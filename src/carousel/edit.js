@@ -26,13 +26,13 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Demo', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Demo', 'talk-building-accessible-gutenberg-blocks' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Accessible version', 'talk-accordion' ) }
+						label={ __( 'Accessible version', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Off shows a typical broken carousel. On shows the fixed one.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						checked={ accessible }
 						onChange={ ( value ) =>
@@ -40,24 +40,24 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
-				<PanelBody title={ __( 'Settings', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Settings', 'talk-building-accessible-gutenberg-blocks' ) }>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Carousel label', 'talk-accordion' ) }
+						label={ __( 'Carousel label', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Read by screen readers to say what this carousel contains, for example "Customer stories".',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						value={ label }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Advance slides automatically', 'talk-accordion' ) }
+						label={ __( 'Advance slides automatically', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Off by default. If you turn it on, visitors get a pause button.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						checked={ autoplay }
 						onChange={ ( value ) =>

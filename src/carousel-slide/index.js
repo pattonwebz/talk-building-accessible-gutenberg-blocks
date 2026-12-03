@@ -5,8 +5,8 @@ import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 import metadata from './block.json';
 
 const TEMPLATE = [
-	[ 'core/heading', { level: 3, placeholder: __( 'Slide heading', 'talk-accordion' ) } ],
-	[ 'core/paragraph', { placeholder: __( 'Slide text…', 'talk-accordion' ) } ],
+	[ 'core/heading', { level: 3, placeholder: __( 'Slide heading', 'talk-building-accessible-gutenberg-blocks' ) } ],
+	[ 'core/paragraph', { placeholder: __( 'Slide text…', 'talk-building-accessible-gutenberg-blocks' ) } ],
 ];
 
 registerBlockType( metadata.name, {
