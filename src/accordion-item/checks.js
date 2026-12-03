@@ -36,16 +36,16 @@ function describe( issue ) {
 	if ( issue.code === 'missing-title' ) {
 		return __(
 			'An accordion item has no title. Visitors would get a button with no name, so the item is not shown.',
-			'talk-accordion'
+			'talk-building-accessible-gutenberg-blocks'
 		);
 	}
 	return sprintf(
 		/* translators: 1: accordion title, 2: measured contrast ratio, 3: required ratio. */
 		__(
 			'“%1$s”: the text and background colours have a contrast of %2$s:1. At least %3$s:1 is needed to be readable.',
-			'talk-accordion'
+			'talk-building-accessible-gutenberg-blocks'
 		),
-		issue.title || __( 'Untitled item', 'talk-accordion' ),
+		issue.title || __( 'Untitled item', 'talk-building-accessible-gutenberg-blocks' ),
 		issue.ratio,
 		MIN_CONTRAST
 	);
@@ -89,7 +89,7 @@ function AccordionChecks() {
 					'Publishing is paused: %d accessibility problem in accordion blocks.',
 					'Publishing is paused: %d accessibility problems in accordion blocks.',
 					count,
-					'talk-accordion'
+					'talk-building-accessible-gutenberg-blocks'
 				),
 				count
 			),
@@ -98,7 +98,7 @@ function AccordionChecks() {
 				isDismissible: false,
 				actions: [
 					{
-						label: __( 'Go to the first one', 'talk-accordion' ),
+						label: __( 'Go to the first one', 'talk-building-accessible-gutenberg-blocks' ),
 						onClick: () => selectBlock( firstClientId ),
 					},
 				],
@@ -112,14 +112,14 @@ function AccordionChecks() {
 	// Stage 2: the same issues, listed in the pre-publish panel.
 	return (
 		<PluginPrePublishPanel
-			title={ __( 'Accessibility', 'talk-accordion' ) }
+			title={ __( 'Accessibility', 'talk-building-accessible-gutenberg-blocks' ) }
 			initialOpen
 		>
 			{ count === 0 && (
 				<p>
 					{ __(
 						'No problems found in accordion blocks.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				</p>
 			) }
@@ -132,7 +132,7 @@ function AccordionChecks() {
 								variant="link"
 								onClick={ () => selectBlock( issue.clientId ) }
 							>
-								{ __( 'Go to block', 'talk-accordion' ) }
+								{ __( 'Go to block', 'talk-building-accessible-gutenberg-blocks' ) }
 							</Button>
 						</li>
 					) ) }
