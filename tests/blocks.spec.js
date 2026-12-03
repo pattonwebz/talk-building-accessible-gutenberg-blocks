@@ -25,18 +25,23 @@ test.describe( 'dialog', () => {
 		// Focus moved into the dialog, to the Close button at its top.
 		await expect( dialog.getByRole( 'button', { name: 'Close' } ) ).toBeFocused();
 
-		// Tab never lands on the page behind.
+		// Tab never leaves the dialog: not for the page behind, and not for the
+		// browser's own toolbar. showModal() alone does not stop the second one,
+		// so this fails without FocusTrap.
+		const where = () => page.evaluate( () => {
+			const active = document.activeElement;
+			if ( ! active || active === document.body ) {
+				return 'browser';
+			}
+			return active.closest( 'dialog' ) ? 'dialog' : 'page';
+		} );
 		for ( let presses = 0; presses < 8; presses++ ) {
 			await page.keyboard.press( 'Tab' );
-			const where = await page.evaluate( () => {
-				const active = document.activeElement;
-				if ( ! active || active === document.body ) {
-					return 'browser';
-				}
-				return active.closest( 'dialog' ) ? 'dialog' : 'page';
-			} );
-			expect( where ).not.toBe( 'page' );
+			expect( await where() ).toBe( 'dialog' );
 		}
+		// And Shift+Tab wraps the other way.
+		await page.keyboard.press( 'Shift+Tab' );
+		expect( await where() ).toBe( 'dialog' );
 
 		await page.keyboard.press( 'Escape' );
 		await expect( dialog ).toBeHidden();
