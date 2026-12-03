@@ -21,22 +21,22 @@ function describe( code ) {
 		case 'dialog-missing-trigger':
 			return __(
 				'A dialog has no button text. Visitors would get a button with no name, so the dialog is not shown.',
-				'talk-accordion'
+				'talk-building-accessible-gutenberg-blocks'
 			);
 		case 'dialog-missing-title':
 			return __(
 				'A dialog has no title. A screen reader would announce a dialog with no name, so the dialog is not shown.',
-				'talk-accordion'
+				'talk-building-accessible-gutenberg-blocks'
 			);
 		case 'compare-missing-before-alt':
 			return __(
 				'The “before” image in a comparison has no alt text. Screen reader users cannot tell what is being compared.',
-				'talk-accordion'
+				'talk-building-accessible-gutenberg-blocks'
 			);
 		default:
 			return __(
 				'The “after” image in a comparison has no alt text. Screen reader users cannot tell what is being compared.',
-				'talk-accordion'
+				'talk-building-accessible-gutenberg-blocks'
 			);
 	}
 }
@@ -57,14 +57,14 @@ function BlockChecks() {
 
 	return (
 		<PluginPrePublishPanel
-			title={ __( 'Accessibility: dialogs and comparisons', 'talk-accordion' ) }
+			title={ __( 'Accessibility: dialogs and comparisons', 'talk-building-accessible-gutenberg-blocks' ) }
 			initialOpen
 		>
 			{ issues.length === 0 && (
 				<p>
 					{ __(
 						'No problems found in dialog or image comparison blocks.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				</p>
 			) }
@@ -77,7 +77,7 @@ function BlockChecks() {
 								variant="link"
 								onClick={ () => selectBlock( issue.clientId ) }
 							>
-								{ __( 'Go to block', 'talk-accordion' ) }
+								{ __( 'Go to block', 'talk-building-accessible-gutenberg-blocks' ) }
 							</Button>
 						</li>
 					) ) }
