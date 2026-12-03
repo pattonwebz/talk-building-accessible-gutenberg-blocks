@@ -11,7 +11,7 @@ import DemoToggle from '../shared/demo-toggle';
 import { hasVisibleText } from '../accordion-item/rules';
 
 const TEMPLATE = [
-	[ 'core/paragraph', { placeholder: __( 'Add dialog content…', 'talk-accordion' ) } ],
+	[ 'core/paragraph', { placeholder: __( 'Add dialog content…', 'talk-building-accessible-gutenberg-blocks' ) } ],
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -31,7 +31,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) => setAttributes( { accessible: value } ) }
 					help={ __(
 						'Off shows a dialog opened with the open attribute. On shows one opened with showModal().',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				/>
 			</InspectorControls>
@@ -42,8 +42,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				<RichText
 					tagName="span"
 					className="talk-dialog__trigger"
-					aria-label={ __( 'Button text', 'talk-accordion' ) }
-					placeholder={ __( 'Add button text…', 'talk-accordion' ) }
+					aria-label={ __( 'Button text', 'talk-building-accessible-gutenberg-blocks' ) }
+					placeholder={ __( 'Add button text…', 'talk-building-accessible-gutenberg-blocks' ) }
 					allowedFormats={ [] }
 					value={ triggerLabel }
 					onChange={ ( value ) => setAttributes( { triggerLabel: value } ) }
@@ -52,7 +52,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'Add button text. Without it this dialog is not shown.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 					</Notice>
 				) }
@@ -60,8 +60,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RichText
 						tagName="h2"
 						className="talk-dialog__title"
-						aria-label={ __( 'Dialog title', 'talk-accordion' ) }
-						placeholder={ __( 'Add a dialog title…', 'talk-accordion' ) }
+						aria-label={ __( 'Dialog title', 'talk-building-accessible-gutenberg-blocks' ) }
+						placeholder={ __( 'Add a dialog title…', 'talk-building-accessible-gutenberg-blocks' ) }
 						allowedFormats={ [] }
 						value={ title }
 						onChange={ ( value ) => setAttributes( { title: value } ) }
@@ -70,7 +70,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<Notice status="warning" isDismissible={ false }>
 							{ __(
 								'Add a title. It is the name a screen reader announces when the dialog opens. Without it this dialog is not shown.',
-								'talk-accordion'
+								'talk-building-accessible-gutenberg-blocks'
 							) }
 						</Notice>
 					) }

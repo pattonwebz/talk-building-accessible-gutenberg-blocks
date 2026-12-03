@@ -7,10 +7,10 @@ import { PanelBody, ToggleControl } from '@wordpress/components';
  */
 export default function DemoToggle( { accessible, onChange, help } ) {
 	return (
-		<PanelBody title={ __( 'Demo', 'talk-accordion' ) }>
+		<PanelBody title={ __( 'Demo', 'talk-building-accessible-gutenberg-blocks' ) }>
 			<ToggleControl
 				__nextHasNoMarginBottom
-				label={ __( 'Accessible version', 'talk-accordion' ) }
+				label={ __( 'Accessible version', 'talk-building-accessible-gutenberg-blocks' ) }
 				help={ help }
 				checked={ accessible }
 				onChange={ onChange }
