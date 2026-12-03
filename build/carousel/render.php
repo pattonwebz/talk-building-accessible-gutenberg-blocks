@@ -31,29 +31,29 @@ $slides_id = wp_unique_id( 'talk-carousel-slides-' );
 
 // A carousel with no label is an unnamed landmark. Fall back to a generic one.
 if ( '' === $label ) {
-	$label = __( 'Carousel', 'talk-accordion' );
+	$label = __( 'Carousel', 'talk-building-accessible-gutenberg-blocks' );
 }
 ?>
 <section
 	<?php echo get_block_wrapper_attributes( array( 'class' => 'talk-carousel talk-carousel--fixed' ) ); ?>
-	aria-roledescription="<?php echo esc_attr__( 'carousel', 'talk-accordion' ); ?>"
+	aria-roledescription="<?php echo esc_attr__( 'carousel', 'talk-building-accessible-gutenberg-blocks' ); ?>"
 	aria-label="<?php echo esc_attr( $label ); ?>"
 	data-variant="fixed"
 	data-autoplay="<?php echo $autoplay ? 'true' : 'false'; ?>"
-	data-slide-role="<?php echo esc_attr__( 'slide', 'talk-accordion' ); ?>"
+	data-slide-role="<?php echo esc_attr__( 'slide', 'talk-building-accessible-gutenberg-blocks' ); ?>"
 	<?php /* translators: 1: slide number, 2: number of slides. */ ?>
-	data-slide-label="<?php echo esc_attr__( '%1$d of %2$d', 'talk-accordion' ); ?>"
-	data-pause-text="<?php echo esc_attr__( 'Pause slides', 'talk-accordion' ); ?>"
-	data-play-text="<?php echo esc_attr__( 'Play slides', 'talk-accordion' ); ?>"
+	data-slide-label="<?php echo esc_attr__( '%1$d of %2$d', 'talk-building-accessible-gutenberg-blocks' ); ?>"
+	data-pause-text="<?php echo esc_attr__( 'Pause slides', 'talk-building-accessible-gutenberg-blocks' ); ?>"
+	data-play-text="<?php echo esc_attr__( 'Play slides', 'talk-building-accessible-gutenberg-blocks' ); ?>"
 >
 	<div class="talk-carousel__controls">
 		<?php if ( $autoplay ) : ?>
-			<button type="button" class="talk-carousel__pause"><?php esc_html_e( 'Pause slides', 'talk-accordion' ); ?></button>
+			<button type="button" class="talk-carousel__pause"><?php esc_html_e( 'Pause slides', 'talk-building-accessible-gutenberg-blocks' ); ?></button>
 		<?php endif; ?>
-		<button type="button" class="talk-carousel__prev" aria-controls="<?php echo esc_attr( $slides_id ); ?>" aria-label="<?php echo esc_attr__( 'Previous slide', 'talk-accordion' ); ?>">
+		<button type="button" class="talk-carousel__prev" aria-controls="<?php echo esc_attr( $slides_id ); ?>" aria-label="<?php echo esc_attr__( 'Previous slide', 'talk-building-accessible-gutenberg-blocks' ); ?>">
 			<span aria-hidden="true">&lsaquo;</span>
 		</button>
-		<button type="button" class="talk-carousel__next" aria-controls="<?php echo esc_attr( $slides_id ); ?>" aria-label="<?php echo esc_attr__( 'Next slide', 'talk-accordion' ); ?>">
+		<button type="button" class="talk-carousel__next" aria-controls="<?php echo esc_attr( $slides_id ); ?>" aria-label="<?php echo esc_attr__( 'Next slide', 'talk-building-accessible-gutenberg-blocks' ); ?>">
 			<span aria-hidden="true">&rsaquo;</span>
 		</button>
 	</div>

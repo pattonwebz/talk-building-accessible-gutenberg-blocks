@@ -18,17 +18,17 @@ import { hasVisibleText } from '../accordion-item/rules';
 const SIDES = [
 	{
 		key: 'before',
-		pick: __( 'Before image', 'talk-accordion' ),
-		alt: __( 'Before image: alt text', 'talk-accordion' ),
-		remove: __( 'Remove the before image', 'talk-accordion' ),
-		missing: __( 'The before image has no alt text.', 'talk-accordion' ),
+		pick: __( 'Before image', 'talk-building-accessible-gutenberg-blocks' ),
+		alt: __( 'Before image: alt text', 'talk-building-accessible-gutenberg-blocks' ),
+		remove: __( 'Remove the before image', 'talk-building-accessible-gutenberg-blocks' ),
+		missing: __( 'The before image has no alt text.', 'talk-building-accessible-gutenberg-blocks' ),
 	},
 	{
 		key: 'after',
-		pick: __( 'After image', 'talk-accordion' ),
-		alt: __( 'After image: alt text', 'talk-accordion' ),
-		remove: __( 'Remove the after image', 'talk-accordion' ),
-		missing: __( 'The after image has no alt text.', 'talk-accordion' ),
+		pick: __( 'After image', 'talk-building-accessible-gutenberg-blocks' ),
+		alt: __( 'After image: alt text', 'talk-building-accessible-gutenberg-blocks' ),
+		remove: __( 'Remove the after image', 'talk-building-accessible-gutenberg-blocks' ),
+		missing: __( 'The after image has no alt text.', 'talk-building-accessible-gutenberg-blocks' ),
 	},
 ];
 
@@ -45,17 +45,17 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) => setAttributes( { accessible: value } ) }
 					help={ __(
 						'Off shows a divider that only a mouse can drag. On shows one built on a range input.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				/>
-				<PanelBody title={ __( 'Settings', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Settings', 'talk-building-accessible-gutenberg-blocks' ) }>
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Label for the divider', 'talk-accordion' ) }
+						label={ __( 'Label for the divider', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Shown above the images, and it is the name of the control.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						value={ label }
 						onChange={ ( value ) => setAttributes( { label: value } ) }
@@ -69,7 +69,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										label={ side.alt }
 										help={ __(
 											'Say what this image shows that the other one does not.',
-											'talk-accordion'
+											'talk-building-accessible-gutenberg-blocks'
 										) }
 										value={ attributes[ side.key + 'Alt' ] }
 										onChange={ ( value ) =>
@@ -142,7 +142,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						! hasVisibleText( attributes[ side.key + 'Alt' ] ) && (
 							<Notice key={ side.key } status="warning" isDismissible={ false }>
 								{ side.missing }{ ' ' }
-								{ __( 'Add it in the block settings.', 'talk-accordion' ) }
+								{ __( 'Add it in the block settings.', 'talk-building-accessible-gutenberg-blocks' ) }
 							</Notice>
 						)
 				) }

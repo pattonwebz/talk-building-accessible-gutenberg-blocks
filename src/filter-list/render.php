@@ -17,14 +17,14 @@ $label      = isset( $attributes['label'] ) ? trim( wp_strip_all_tags( $attribut
 
 // A field with no label has no name. Fall back to a generic one.
 if ( ! talk_accordion_has_visible_text( $label ) ) {
-	$label = __( 'Filter this list', 'talk-accordion' );
+	$label = __( 'Filter this list', 'talk-building-accessible-gutenberg-blocks' );
 }
 
 /* translators: %d: number of list items still shown. */
-$status_one = __( '%d item shown', 'talk-accordion' );
+$status_one = __( '%d item shown', 'talk-building-accessible-gutenberg-blocks' );
 /* translators: %d: number of list items still shown. */
-$status_many = __( '%d items shown', 'talk-accordion' );
-$status_none = __( 'No items match', 'talk-accordion' );
+$status_many = __( '%d items shown', 'talk-building-accessible-gutenberg-blocks' );
+$status_none = __( 'No items match', 'talk-building-accessible-gutenberg-blocks' );
 
 if ( ! $accessible ) :
 	?>

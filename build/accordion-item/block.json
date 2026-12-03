@@ -28,7 +28,7 @@
       "background": true
     }
   },
-  "textdomain": "talk-accordion",
+  "textdomain": "talk-building-accessible-gutenberg-blocks",
   "editorScript": [
     "file:./index.js",
     "file:./checks.js"
