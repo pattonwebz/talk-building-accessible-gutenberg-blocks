@@ -28,7 +28,7 @@ Also on every branch: the broken accordion at `/?page_id=9102` and both carousel
    file.
 5. The repository `pattonwebz/talk-building-accessible-gutenberg-blocks` and its eight branches have to exist before the links work:
    the install step fetches them from GitHub. A git-installed plugin's folder is named from its URL and ref,
-   so never add an `activatePlugin` step keyed on `talk-accordion/talk-accordion.php` — use the
+   so never add an `activatePlugin` step keyed on `<folder>/talk-building-accessible-gutenberg-blocks.php` — use the
    `options.activate` already in these files.
 
 ## Verified 13 Nov 2026
