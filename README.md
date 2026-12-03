@@ -2,7 +2,7 @@
 
 Demo blocks for the talk "How to Code Accessible Gutenberg Blocks" (WordPress Accessibility Meetup, 3 December 2026).
 
-**You are on `block-1-dialog`.** Dialog: `showModal()` in one action, a heading that names it, a close button in `<form method="dialog">`. Brings `src/shared/` (rules, a second pre-publish panel, the demo switch).
+**You are on `block-1-dialog`.** Dialog: `showModal()` in one action, a heading that names it, a close button in `<form method="dialog">`, and FocusTrap so Tab wraps inside it. Brings `src/shared/` (rules, a second pre-publish panel, the demo switch).
 
 The accordion is built live in eight steps. After it come five blocks core does not ship, one commit each, on top of `step-6-warn`. Each is one block with a broken and a fixed version and an "Accessible version" switch in its sidebar; its demo page shows both.
 
@@ -16,7 +16,7 @@ The accordion is built live in eight steps. After it come five blocks core does 
 | `step-5-test` | No new block code. The keyboard pass written down as a Playwright test. |
 | `step-6-warn` | Colour support, rules.js and the pre-publish panel. One shared test for "this item has no title". |
 | `step-7-block` | BLOCK_PUBLISHING set to true: publishing is locked while a rule fails. A side branch off `step-6-warn`. |
-| **`block-1-dialog`** | Dialog: `showModal()` in one action, a heading that names it, a close button in `<form method="dialog">`. Brings `src/shared/` (rules, a second pre-publish panel, the demo switch). |
+| **`block-1-dialog`** | Dialog: `showModal()` in one action, a heading that names it, a close button in `<form method="dialog">`, and FocusTrap so Tab wraps inside it. Brings `src/shared/` (rules, a second pre-publish panel, the demo switch). |
 | `block-2-image-compare` | Image comparison: a native range input laid over two images, with a label and `aria-valuetext`. Brings `assets/` and a second checks draft. |
 | `block-3-filter-list` | Filterable list: a real label, and the result count in `role="status"`, written after typing pauses. |
 | `block-4-countdown` | Countdown: the date as server-rendered text, the time left in words in `role="timer"`, changing once a minute. |
