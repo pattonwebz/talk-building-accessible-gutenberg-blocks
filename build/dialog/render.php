@@ -65,7 +65,7 @@ $title_id = wp_unique_id( 'talk-dialog-title-' );
 		<div class="talk-dialog__header">
 			<h2 id="<?php echo esc_attr( $title_id ); ?>" class="talk-dialog__title"><?php echo wp_kses_post( $title ); ?></h2>
 			<form method="dialog">
-				<button class="talk-dialog__close"><?php esc_html_e( 'Close', 'talk-accordion' ); ?></button>
+				<button class="talk-dialog__close"><?php esc_html_e( 'Close', 'talk-building-accessible-gutenberg-blocks' ); ?></button>
 			</form>
 		</div>
 		<div class="talk-dialog__body">

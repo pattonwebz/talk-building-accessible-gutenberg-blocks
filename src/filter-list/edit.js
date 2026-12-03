@@ -28,7 +28,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					onChange={ ( value ) => setAttributes( { accessible: value } ) }
 					help={ __(
 						'Off shows a field with a placeholder and a silent result count. On shows a labelled field and a count that is announced.',
-						'talk-accordion'
+						'talk-building-accessible-gutenberg-blocks'
 					) }
 				/>
 			</InspectorControls>
@@ -39,8 +39,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				<RichText
 					tagName="p"
 					className="talk-filter__label"
-					aria-label={ __( 'Label for the filter field', 'talk-accordion' ) }
-					placeholder={ __( 'Filter this list', 'talk-accordion' ) }
+					aria-label={ __( 'Label for the filter field', 'talk-building-accessible-gutenberg-blocks' ) }
+					placeholder={ __( 'Filter this list', 'talk-building-accessible-gutenberg-blocks' ) }
 					allowedFormats={ [] }
 					value={ label }
 					onChange={ ( value ) => setAttributes( { label: value } ) }

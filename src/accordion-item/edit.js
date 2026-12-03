@@ -15,7 +15,7 @@ import { hasVisibleText } from './rules';
 const LEVELS = [ 2, 3, 4, 5, 6 ];
 
 const TEMPLATE = [
-	[ 'core/paragraph', { placeholder: __( 'Add panel content…', 'talk-accordion' ) } ],
+	[ 'core/paragraph', { placeholder: __( 'Add panel content…', 'talk-building-accessible-gutenberg-blocks' ) } ],
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -43,13 +43,13 @@ export default function Edit( { attributes, setAttributes } ) {
 			</BlockControls>
 
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'talk-accordion' ) }>
+				<PanelBody title={ __( 'Settings', 'talk-building-accessible-gutenberg-blocks' ) }>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Open by default', 'talk-accordion' ) }
+						label={ __( 'Open by default', 'talk-building-accessible-gutenberg-blocks' ) }
 						help={ __(
 							'Show the panel content when the page loads.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 						checked={ openByDefault }
 						onChange={ ( value ) =>
@@ -66,8 +66,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RichText
 						tagName="span"
 						className="talk-accordion__toggle"
-						aria-label={ __( 'Accordion title', 'talk-accordion' ) }
-						placeholder={ __( 'Add a title…', 'talk-accordion' ) }
+						aria-label={ __( 'Accordion title', 'talk-building-accessible-gutenberg-blocks' ) }
+						placeholder={ __( 'Add a title…', 'talk-building-accessible-gutenberg-blocks' ) }
 						allowedFormats={ [] }
 						value={ title }
 						onChange={ ( value ) =>
@@ -80,7 +80,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'Add a title. Without one this item is not shown.',
-							'talk-accordion'
+							'talk-building-accessible-gutenberg-blocks'
 						) }
 					</Notice>
 				) }
